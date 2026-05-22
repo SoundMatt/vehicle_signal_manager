@@ -193,7 +193,7 @@ class State(object):
 
         if initial_state:
             with open(initial_state) as f:
-                data = yaml.load(f.read())
+                data = yaml.safe_load(f.read())
 
                 for item in data:
                     item = item.replace(" ", "").split("=")
@@ -575,7 +575,7 @@ class LogReplayer(object):
                 # eval() the value to effectively reverse the excessive repr()
                 # which will be applied before printing this value (which would
                 # result in values like "'True'\n" instead of 'True'
-                value = eval(value)
+                value = ast.literal_eval(value)
                 self.signals.append(self.Signal(direction, time_ms, name,
                     value))
             except ValueError as err:
